@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>artistFinder</componentName>
+                <identifier>c_artistFinder</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>top</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>home:recentRecordContainer</componentName>
+                <identifier>home_recentRecordContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>bottomLeft</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>runtime_sales_activities:todayTaskContainer</componentName>
+                <identifier>runtime_sales_activities_todayTaskContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>bottomRight</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;Welcome to Amemi CRM&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Everything the label needs in one place:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Artists&lt;/b&gt; - profiles, genres and contracts&lt;/li&gt;&lt;li&gt;&lt;b&gt;Albums &amp;amp; Songs&lt;/b&gt; - releases and recording status&lt;/li&gt;&lt;li&gt;&lt;b&gt;Bookings&lt;/b&gt; - studio schedule with approval&lt;/li&gt;&lt;li&gt;&lt;b&gt;Recording Sessions&lt;/b&gt; - what happened in the studio&lt;/li&gt;&lt;li&gt;&lt;b&gt;Music Deals&lt;/b&gt; - production and release deals&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Use the &lt;b&gt;Artist Booking Finder&lt;/b&gt; to look up an artist&#x27;s studio bookings.&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText_welcome</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>home:assistant</componentName>
+                <identifier>home_assistant</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>sidebar</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <description>Amemi CRM home page with the Artist Booking Finder.</description>
+    <masterLabel>Amemi Home Page</masterLabel>
+    <template>
+        <name>home:desktopTemplate</name>
+    </template>
+    <type>HomePage</type>
+</FlexiPage>

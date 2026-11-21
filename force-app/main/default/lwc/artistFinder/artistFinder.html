@@ -1,0 +1,102 @@
+<template>
+    <lightning-card title="Artist Booking Finder" icon-name="standard:event">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                Search an artist by name, then pick one to see their studio bookings.
+            </p>
+
+            <div class="search-row" onkeyup={handleKeyUp}>
+                <lightning-input
+                    class="search-input"
+                    type="search"
+                    label="Search artist by name"
+                    value={searchKey}
+                    onchange={handleInput}
+                    placeholder="Type at least 2 letters"
+                ></lightning-input>
+                <lightning-button
+                    class="search-button"
+                    label="Find Artist"
+                    variant="brand"
+                    icon-name="utility:search"
+                    onclick={handleSearch}
+                    disabled={isSearchDisabled}
+                ></lightning-button>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="spinner-holder">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <template lwc:if={showNoArtists}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                    <p>No artist found for "{lastSearch}". Check the spelling or try a shorter name.</p>
+                </div>
+            </template>
+
+            <template lwc:if={hasArtists}>
+                <div class="section-title">Artists found ({artistCount})</div>
+                <ul class="artist-list">
+                    <template for:each={artistItems} for:item="art">
+                        <li key={art.Id}>
+                            <button class={art.cssClass} data-id={art.Id} data-name={art.Name} onclick={handleArtistClick}>
+                                <lightning-icon icon-name="utility:music" size="x-small" class="slds-m-right_small"></lightning-icon>
+                                <span class="artist-name">{art.Name}</span>
+                                <span class="artist-meta">{art.meta}</span>
+                            </button>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template lwc:if={selectedArtistName}>
+                <div class="section-title">Studio bookings for {selectedArtistName}</div>
+
+                <template lwc:if={showNoBookings}>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="utility:event" size="x-small"></lightning-icon>
+                        <p>This artist has no studio bookings yet.</p>
+                    </div>
+                </template>
+
+                <div class="booking-container">
+                    <template for:each={bookingItems} for:item="book">
+                        <div key={book.Id} class="booking-card">
+                            <div class="booking-head">
+                                <a href="#" data-id={book.Id} onclick={openBooking}>{book.Name}</a>
+                                <span class={book.badgeClass}>{book.Booking_Status__c}</span>
+                            </div>
+                            <dl class="booking-grid">
+                                <dt>Date</dt>
+                                <dd>
+                                    <lightning-formatted-date-time
+                                        value={book.Studio_Date__c}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        time-zone="UTC"
+                                    ></lightning-formatted-date-time>
+                                </dd>
+                                <dt>Time</dt>
+                                <dd>{book.timeRange}</dd>
+                                <dt>Session</dt>
+                                <dd>{book.Session_Type__c}</dd>
+                                <dt>Room</dt>
+                                <dd>{book.Required_Room__c}</dd>
+                            </dl>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
