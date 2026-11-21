@@ -1,6 +1,7 @@
 """Build docs/uat/UAT-Results.md from the UAT runner output (uat-results.json) and copy the screenshots."""
 import json
 import os
+import re
 import shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -84,6 +85,9 @@ lines = [
 for k, (feat, scen, typ, steps, exp) in CASES.items():
     r = results.get(k, {})
     actual = (r.get("actual") or "").replace("|", "/").replace("\n", " ").strip()
+    created = re.search(r'\w+ "[^"]+" was created\.', actual)
+    if created:  # keep only the toast sentence, not the screen-reader hints around it
+        actual = created.group(0)
     status = "Pass" if r.get("pass") else ("Fail" if r else "Not run")
     shot = r.get("shot", "")
     ev = f"[{shot}](../../screenshots/uat/{shot})" if shot else ""

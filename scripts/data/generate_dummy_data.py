@@ -16,6 +16,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATA = os.path.join(ROOT, "data")
 os.makedirs(DATA, exist_ok=True)
 TODAY = dt.date(2026, 11, 22)
+# Amounts below are written in thousands of Rupiah (IDR); RUPIAH turns them into full Rupiah.
+RUPIAH = 1000
 
 
 def d(days):
@@ -184,13 +186,13 @@ write_csv("songs.csv",
 write_csv("bookings.csv",
           ["Ref", "Artist", "Studio Date", "Start Time", "End Time", "Session Type", "Required Room",
            "Payment Amount", "Owner", "Final Status"],
-          [[b[0], b[1], d(b[2]).isoformat(), f"{b[3]:02d}:00", f"{b[4]:02d}:00", b[5], b[6], b[7],
+          [[b[0], b[1], d(b[2]).isoformat(), f"{b[3]:02d}:00", f"{b[4]:02d}:00", b[5], b[6], b[7] * RUPIAH,
             {"sales": "Dion Pratama", "studio": "Hana Moriyama"}[b[8]], b[9]] for b in BOOKINGS])
 write_csv("recording_sessions.csv",
           ["Song", "Booking Ref", "Session Date", "Duration (h)", "Status", "Producer", "Engineer Notes"],
           [[s[0], s[1], d(s[2]).isoformat(), s[3], s[4], "Hana Moriyama", s[6]] for s in SESSIONS])
 write_csv("music_deals.csv", ["Deal Name", "Album", "Artist", "Type", "Stage", "Budget"],
-          [[m[0], m[1], ALBUM_ARTIST[m[1]], m[2], m[3], m[4]] for m in DEALS])
+          [[m[0], m[1], ALBUM_ARTIST[m[1]], m[2], m[3], m[4] * RUPIAH] for m in DEALS])
 
 
 # ---------- Anonymous Apex ----------
@@ -234,7 +236,7 @@ for b in BOOKINGS:
     status = b[9] if b[9] in ("Completed", "Cancelled") else "Pending"
     L.append(f"bookings.put({q(b[0])}, new Booking__c(Artist__c=artists.get({q(b[1])}).Id, Studio_Date__c={date(b[2])}, "
              f"Start_Time__c=Time.newInstance({b[3]}, 0, 0, 0), End_Time__c=Time.newInstance({b[4]}, 0, 0, 0), "
-             f"Session_Type__c={q(b[5])}, Required_Room__c={q(b[6])}, Payment_Amount__c={b[7]}, "
+             f"Session_Type__c={q(b[5])}, Required_Room__c={q(b[6])}, Payment_Amount__c={b[7] * RUPIAH}, "
              f"Booking_Status__c={q(status)}, OwnerId=owners.get({q(b[8])})));")
 L.append("insert bookings.values();")
 # approvals
@@ -268,7 +270,7 @@ L.append("insert sessions;")
 L.append("List<Music_Deal__c> deals = new List<Music_Deal__c>();")
 for m in DEALS:
     L.append(f"deals.add(new Music_Deal__c(Name={q(m[0])}, Album__c=albums.get({q(m[1])}).Id, "
-             f"Artist__c=artists.get({q(ALBUM_ARTIST[m[1]])}).Id, Type__c={q(m[2])}, Stage__c={q(m[3])}, Budget__c={m[4]}));")
+             f"Artist__c=artists.get({q(ALBUM_ARTIST[m[1]])}).Id, Type__c={q(m[2])}, Stage__c={q(m[3])}, Budget__c={m[4] * RUPIAH}));")
 L.append("insert deals;")
 L.append("System.debug('AMEMI DATA LOADED: ' + artists.size() + ' artists, ' + albums.size() + ' albums, ' + songs.size() + "
          "' songs, ' + bookings.size() + ' bookings, ' + sessions.size() + ' sessions, ' + deals.size() + ' deals');")

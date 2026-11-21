@@ -18,7 +18,7 @@ function iso(days) {
 }
 function usDate(days) {
     const d = iso(days);
-    return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+    return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; // Indonesian locale: dd/mm/yyyy
 }
 function apex(code) {
     const f = path.join(outDir, '_tmp.apex');
@@ -197,14 +197,14 @@ const TESTS = {
         return { shot: s, actual: 'Sub-Genre options: ' + opts.join(', '), pass: want.every((w) => opts.includes(w)) && !opts.includes('Bedroom Pop') };
     },
     async 'UAT-06'() {
-        await newBooking({ artist: 'Glasshour', date: usDate(-1), start: '10:00 AM', end: '12:00 PM', type: 'Recording', room: 'Vocal Booth' });
+        await newBooking({ artist: 'Glasshour', date: usDate(-1), start: '10.00', end: '12.00', type: 'Recording', room: 'Vocal Booth' });
         const e = await errorText();
         const s = await shot('UAT-06');
         await cancelModal();
         return { shot: s, actual: grab(e, /Studio booking date[^|]*/), pass: /cannot be in the past/i.test(e) };
     },
     async 'UAT-07'() {
-        await newBooking({ artist: 'Glasshour', date: '12/29/2026', start: '10:00 AM', end: '12:00 PM', type: 'Recording', room: 'Vocal Booth', status: 'Approved' });
+        await newBooking({ artist: 'Glasshour', date: '29/12/2026', start: '10.00', end: '12.00', type: 'Recording', room: 'Vocal Booth', status: 'Approved' });
         const e = await errorText();
         const s = await shot('UAT-07');
         await cancelModal();
@@ -212,18 +212,18 @@ const TESTS = {
     },
     async 'UAT-08'() {
         // F1 in the demo data: Kirei Static, Live Room, 24 Nov 2026, 10:00-13:00
-        await newBooking({ artist: 'Neko Lantern', date: '11/24/2026', start: '11:00 AM', end: '12:00 PM', type: 'Recording', room: 'Live Room' });
+        await newBooking({ artist: 'Neko Lantern', date: '24/11/2026', start: '11.00', end: '12.00', type: 'Recording', room: 'Live Room' });
         const t = await pageText();
         const s = await shot('UAT-08');
         await cancelModal();
         return { shot: s, actual: grab(t, /Double booking:[^.]*\.[^.]*\./), pass: /Double booking/i.test(t) };
     },
     async 'UAT-09'() {
-        await newBooking({ artist: 'End Time Test', date: '12/29/2026', start: '3:00 PM', end: '1:00 PM', type: 'Recording', room: 'Vocal Booth' }).catch(() => {});
+        await newBooking({ artist: 'End Time Test', date: '29/12/2026', start: '15.00', end: '13.00', type: 'Recording', room: 'Vocal Booth' }).catch(() => {});
         return { skip: true };
     },
     async 'UAT-10'() {
-        await newBooking({ artist: 'Plum Radio', date: '12/30/2026', start: '3:00 PM', end: '5:00 PM', type: 'Recording', room: 'Vocal Booth' });
+        await newBooking({ artist: 'Plum Radio', date: '30/12/2026', start: '15.00', end: '17.00', type: 'Recording', room: 'Vocal Booth' });
         const t = await toast();
         await wait(3000);
         const s = await shot('UAT-10');
@@ -262,7 +262,8 @@ TESTS['UAT-11'] = async () => {
 };
 TESTS['UAT-12'] = async () => {
     const cancelled = soql("SELECT Id, Name FROM Booking__c WHERE Booking_Status__c = 'Cancelled' LIMIT 1")[0];
-    const paymentLabels = () => page.getByText('Payment Amount', { exact: true }).filter({ visible: true }).count();
+    // Count the Payment Amount field in the record form only (not the field-history list on the right).
+    const paymentLabels = () => page.locator('[data-target-selection-name$="Payment_Amount__c"]').filter({ visible: true }).count();
     await go(`/lightning/r/Booking__c/${cancelled.Id}/view`, 9000);
     const hidden = (await paymentLabels()) === 0;
     const s1 = await shot('UAT-12');
@@ -292,7 +293,7 @@ TESTS['UAT-13'] = async () => {
 TESTS['UAT-14'] = async () => {
     await go('/lightning/o/Recording_Session__c/new');
     await lookup('Song', 'Blur Postcard');
-    await fillApi('Session_Date__c', '12/2/2026');
+    await fillApi('Session_Date__c', '2/12/2026');
     await fillApi('Session_Duration__c', '0');
     await save();
     const e = await errorText();
@@ -324,7 +325,7 @@ TESTS['UAT-16'] = async () => {
 };
 delete TESTS['UAT-09'];
 TESTS['UAT-09'] = async () => {
-    await newBooking({ artist: 'Plum Radio', date: '12/29/2026', start: '3:00 PM', end: '1:00 PM', type: 'Recording', room: 'Vocal Booth' });
+    await newBooking({ artist: 'Plum Radio', date: '29/12/2026', start: '15.00', end: '13.00', type: 'Recording', room: 'Vocal Booth' });
     const e = await errorText();
     const s = await shot('UAT-09');
     await cancelModal();

@@ -9,20 +9,20 @@
         <useOther>false</useOther>
         <values>
             <sourceValues>
-                <to>500</to>
+                <to>500000</to>
             </sourceValues>
             <value>Low</value>
         </values>
         <values>
             <sourceValues>
-                <from>500</from>
-                <to>2000</to>
+                <from>500000</from>
+                <to>2000000</to>
             </sourceValues>
             <value>Medium</value>
         </values>
         <values>
             <sourceValues>
-                <from>2000</from>
+                <from>2000000</from>
             </sourceValues>
             <value>High</value>
         </values>
@@ -69,7 +69,7 @@
         <aggregateTypes>Sum</aggregateTypes>
         <field>Booking__c.Payment_Amount__c</field>
     </columns>
-    <description>Studio revenue for this month and next month by session type and revenue category (Low under 500, Medium 500-2000, High over 2000). Cancelled bookings are excluded.</description>
+    <description>Studio revenue for this month and next month by session type and revenue category (Low under Rp 500.000, Medium Rp 500.000 - Rp 2.000.000, High over Rp 2.000.000). Cancelled bookings are excluded.</description>
     <filter>
         <criteriaItems>
             <column>Booking__c.Booking_Status__c</column>
