@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <customErrors>
+        <name>Show_Double_Booking_Error</name>
+        <label>Show Double Booking Error</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <customErrorMessages>
+            <errorMessage>Double booking: this room is already booked at an overlapping time ({!Get_Conflicting_Booking.Name}). Please choose another time or room.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Is_There_A_Conflict</name>
+        <label>Is There A Conflict?</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>No Conflict</defaultConnectorLabel>
+        <rules>
+            <name>Conflict_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Conflicting_Booking</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Show_Double_Booking_Error</targetReference>
+            </connector>
+            <label>Conflict Found</label>
+        </rules>
+    </decisions>
+    <description>Before a Booking is saved, look for another booking in the same room on the same date whose time overlaps (start before this end, end after this start). Cancelled bookings are ignored. If one exists, block the save with a custom error.</description>
+    <environments>Default</environments>
+    <interviewLabel>Prevent Double Booking {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Prevent Double Booking</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Conflicting_Booking</name>
+        <label>Get Conflicting Booking</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_There_A_Conflict</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Studio_Date__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Studio_Date__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Required_Room__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Required_Room__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Booking_Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Cancelled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Start_Time__c</field>
+            <operator>LessThan</operator>
+            <value>
+                <elementReference>$Record.End_Time__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Time__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Record.Start_Time__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Booking__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Conflicting_Booking</targetReference>
+        </connector>
+        <filterFormula>AND(
+  NOT(ISPICKVAL({!$Record.Booking_Status__c}, "Cancelled")),
+  NOT(ISBLANK(TEXT({!$Record.Required_Room__c}))),
+  OR(
+    ISNEW(),
+    ISCHANGED({!$Record.Studio_Date__c}),
+    ISCHANGED({!$Record.Start_Time__c}),
+    ISCHANGED({!$Record.End_Time__c}),
+    ISCHANGED({!$Record.Required_Room__c}),
+    AND(ISCHANGED({!$Record.Booking_Status__c}), ISPICKVAL(PRIORVALUE({!$Record.Booking_Status__c}), "Cancelled"))
+  )
+)</filterFormula>
+        <object>Booking__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

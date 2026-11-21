@@ -1,0 +1,14 @@
+Hi {!Booking__c.OwnerFirstName},
+
+Good news! Your studio booking has been approved.
+
+Booking: {!Booking__c.Name}
+Artist: {!Booking__c.Artist__c}
+Studio date: {!Booking__c.Studio_Date__c}
+Time: {!Booking__c.Start_Time__c} - {!Booking__c.End_Time__c}
+Room: {!Booking__c.Required_Room__c}
+
+Open the booking: {!Booking__c.Link}
+
+See you in the studio,
+Amemi Records Studio

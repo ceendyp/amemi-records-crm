@@ -1,0 +1,12 @@
+Hi {!Booking__c.OwnerFirstName},
+
+Sorry, your studio booking was not approved and has been set to Cancelled.
+
+Booking: {!Booking__c.Name}
+Studio date: {!Booking__c.Studio_Date__c}
+Time: {!Booking__c.Start_Time__c} - {!Booking__c.End_Time__c}
+Room: {!Booking__c.Required_Room__c}
+
+Please pick another date or room and create a new booking.
+
+Amemi Records Studio

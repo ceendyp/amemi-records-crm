@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Sent to the booking owner when the Studio Manager approves the booking.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Booking Approved</name>
+    <style>none</style>
+    <subject>Your studio booking {!Booking__c.Name} is approved</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

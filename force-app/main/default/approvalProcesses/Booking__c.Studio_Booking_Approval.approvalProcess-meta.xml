@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Artist__c</field>
+        <field>Studio_Date__c</field>
+        <field>Start_Time__c</field>
+        <field>End_Time__c</field>
+        <field>Session_Type__c</field>
+        <field>Required_Room__c</field>
+        <field>Payment_Amount__c</field>
+        <field>Owner</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>Studio_Managers</name>
+                <type>queue</type>
+            </approver>
+        </assignedApprover>
+        <description>A Studio Manager (or the CEO) reviews the booking.</description>
+        <label>Studio Manager Review</label>
+        <name>Studio_Manager_Review</name>
+    </approvalStep>
+    <description>Studio bookings start as Pending. The owner submits them, the Studio Managers queue approves (Approved) or rejects (Cancelled), and the owner gets an email either way.</description>
+    <emailTemplate>Amemi_Email_Templates/Booking_Approval_Request</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Booking__c.Booking_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Set_Booking_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Booking_Approved_Alert</name>
+            <type>Alert</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Set_Booking_Status_Cancelled</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Booking_Rejected_Alert</name>
+            <type>Alert</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Studio Booking Approval</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
