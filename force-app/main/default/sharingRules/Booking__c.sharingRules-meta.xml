@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Bookings_auto_shared_with_AR_Manager</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>A&amp;R Managers can read bookings owned by Sales Managers, so they know when their artists are in the studio.</description>
+        <label>Bookings auto-shared with A&amp;R Manager</label>
+        <sharedTo>
+            <role>AR_Manager</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Sales_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

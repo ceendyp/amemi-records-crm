@@ -2,8 +2,8 @@
 <Role xmlns="http://soap.sforce.com/2006/04/metadata">
     <caseAccessLevel>Edit</caseAccessLevel>
     <contactAccessLevel>Edit</contactAccessLevel>
-    <description>Top of the Amemi Records hierarchy. Sees all records owned by managers below.</description>
+    <description>Label owner. Sees every record owned by the roles below.</description>
     <mayForecastManagerShare>false</mayForecastManagerShare>
-    <name>CEO</name>
+    <name>CEO / Label Owner</name>
     <opportunityAccessLevel>Edit</opportunityAccessLevel>
 </Role>
