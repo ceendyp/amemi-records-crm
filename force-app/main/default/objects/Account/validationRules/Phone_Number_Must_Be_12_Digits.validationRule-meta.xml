@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_Number_Must_Be_12_Digits</fullName>
+    <active>true</active>
+    <description>Indonesian mobile numbers are stored as 12 digits, e.g. 081234567890.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Phone)), NOT(REGEX(Phone, "[0-9]{12}")))</errorConditionFormula>
+    <errorDisplayField>Phone</errorDisplayField>
+    <errorMessage>Phone Number must be exactly 12 digits (numbers only).</errorMessage>
+</ValidationRule>

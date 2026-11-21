@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Song__c</fullName>
+    <description>Song being recorded.</description>
+    <label>Song</label>
+    <type>Lookup</type>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Song__c</referenceTo>
+    <relationshipLabel>Recording Sessions</relationshipLabel>
+    <relationshipName>Recording_Sessions</relationshipName>
+</CustomField>

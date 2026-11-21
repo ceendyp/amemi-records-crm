@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Future_Contract_Start</fullName>
+    <active>true</active>
+    <description>A contract can only be recorded once it has started.</description>
+    <errorConditionFormula>Contract_Start_Date__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Contract_Start_Date__c</errorDisplayField>
+    <errorMessage>Contract Start Date cannot be in the future.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_End_Date__c</fullName>
+    <description>Date the artist contract ends.</description>
+    <label>Contract End Date</label>
+    <type>Date</type>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+
+</CustomField>

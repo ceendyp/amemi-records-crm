@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Genre__c</fullName>
+    <description>Sub-genre, dependent on Genre.</description>
+    <label>Sub-Genre</label>
+    <type>Picklist</type>
+    <trackHistory>false</trackHistory>
+    <valueSet>
+        <controllingField>Genre__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Bedroom Pop</fullName>
+                <default>false</default>
+                <label>Bedroom Pop</label>
+            </value>
+            <value>
+                <fullName>Shoegaze</fullName>
+                <default>false</default>
+                <label>Shoegaze</label>
+            </value>
+            <value>
+                <fullName>Indie Pop</fullName>
+                <default>false</default>
+                <label>Indie Pop</label>
+            </value>
+            <value>
+                <fullName>Dream Pop</fullName>
+                <default>false</default>
+                <label>Dream Pop</label>
+            </value>
+            <value>
+                <fullName>Alt Pop</fullName>
+                <default>false</default>
+                <label>Alt Pop</label>
+            </value>
+            <value>
+                <fullName>Alternative Rock</fullName>
+                <default>false</default>
+                <label>Alternative Rock</label>
+            </value>
+            <value>
+                <fullName>Alternative Metal</fullName>
+                <default>false</default>
+                <label>Alternative Metal</label>
+            </value>
+            <value>
+                <fullName>Metalcore</fullName>
+                <default>false</default>
+                <label>Metalcore</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Indie</controllingFieldValue>
+            <valueName>Bedroom Pop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indie</controllingFieldValue>
+            <controllingFieldValue>Rock</controllingFieldValue>
+            <valueName>Shoegaze</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indie</controllingFieldValue>
+            <valueName>Indie Pop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pop</controllingFieldValue>
+            <valueName>Dream Pop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pop</controllingFieldValue>
+            <valueName>Alt Pop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Rock</controllingFieldValue>
+            <valueName>Alternative Rock</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Metal</controllingFieldValue>
+            <valueName>Alternative Metal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Metal</controllingFieldValue>
+            <valueName>Metalcore</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

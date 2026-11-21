@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Room__c</fullName>
+    <description>Studio room, dependent on Session Type.</description>
+    <label>Required Room</label>
+    <type>Picklist</type>
+    <trackHistory>false</trackHistory>
+    <valueSet>
+        <controllingField>Session_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Vocal Booth</fullName>
+                <default>false</default>
+                <label>Vocal Booth</label>
+            </value>
+            <value>
+                <fullName>Live Room</fullName>
+                <default>false</default>
+                <label>Live Room</label>
+            </value>
+            <value>
+                <fullName>Control Room A</fullName>
+                <default>false</default>
+                <label>Control Room A</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Recording</controllingFieldValue>
+            <valueName>Vocal Booth</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Recording</controllingFieldValue>
+            <valueName>Live Room</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mixing</controllingFieldValue>
+            <controllingFieldValue>Mastering</controllingFieldValue>
+            <valueName>Control Room A</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

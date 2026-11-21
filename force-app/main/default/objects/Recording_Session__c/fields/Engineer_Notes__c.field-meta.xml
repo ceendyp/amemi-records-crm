@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Engineer_Notes__c</fullName>
+    <description>Technical notes from the sound engineer.</description>
+    <label>Engineer Notes</label>
+    <type>LongTextArea</type>
+    <trackHistory>false</trackHistory>
+    <length>32000</length>
+    <visibleLines>6</visibleLines>
+</CustomField>

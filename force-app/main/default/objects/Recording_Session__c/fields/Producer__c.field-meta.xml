@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Producer__c</fullName>
+    <description>Producer running the session.</description>
+    <label>Producer</label>
+    <type>Lookup</type>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Produced Sessions</relationshipLabel>
+    <relationshipName>Produced_Sessions</relationshipName>
+</CustomField>

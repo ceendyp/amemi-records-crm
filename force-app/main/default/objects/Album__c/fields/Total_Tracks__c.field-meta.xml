@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Tracks__c</fullName>
+    <description>Number of songs in the album (roll-up).</description>
+    <label>Total Tracks</label>
+    <type>Summary</type>
+    <summaryForeignKey>Song__c.Album__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+</CustomField>

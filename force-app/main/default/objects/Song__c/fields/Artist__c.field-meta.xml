@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Artist__c</fullName>
+    <description>Main performing artist.</description>
+    <label>Artist</label>
+    <type>Lookup</type>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Songs</relationshipLabel>
+    <relationshipName>Songs</relationshipName>
+</CustomField>

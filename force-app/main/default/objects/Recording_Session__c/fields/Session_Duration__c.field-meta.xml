@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Session_Duration__c</fullName>
+    <description>Length of the session in hours.</description>
+    <label>Session Duration (Hours)</label>
+    <type>Number</type>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <precision>16</precision>
+    <scale>2</scale>
+</CustomField>

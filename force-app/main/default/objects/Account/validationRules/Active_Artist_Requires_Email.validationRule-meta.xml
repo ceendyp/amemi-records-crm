@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Artist_Requires_Email</fullName>
+    <active>true</active>
+    <description>Active artists receive a welcome email and booking notifications.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Status__c, "Active"), ISBLANK(Email__c))</errorConditionFormula>
+    <errorDisplayField>Email__c</errorDisplayField>
+    <errorMessage>Active artists must have an email address so the label can contact them.</errorMessage>
+</ValidationRule>

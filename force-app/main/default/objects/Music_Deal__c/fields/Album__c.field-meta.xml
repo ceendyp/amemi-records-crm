@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Album__c</fullName>
+    <description>Album this deal funds or releases.</description>
+    <label>Album</label>
+    <type>Lookup</type>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Album__c</referenceTo>
+    <relationshipLabel>Music Deals</relationshipLabel>
+    <relationshipName>Music_Deals</relationshipName>
+</CustomField>
