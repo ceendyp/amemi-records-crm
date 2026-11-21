@@ -1,0 +1,27 @@
+Ref,Artist,Studio Date,Start Time,End Time,Session Type,Required Room,Payment Amount,Owner,Final Status
+H1,Ironveil,2026-09-08,10:00,14:00,Recording,Live Room,2800,Dion Pratama,Completed
+H2,Ashwick Bloom,2026-09-15,13:00,16:00,Recording,Live Room,2200,Hana Moriyama,Completed
+H3,Mirai Velvet,2026-09-23,09:00,12:00,Recording,Vocal Booth,1500,Dion Pratama,Completed
+H4,Neko Lantern,2026-10-01,14:00,17:00,Mixing,Control Room A,1200,Hana Moriyama,Completed
+H5,Yuzu Comet,2026-10-08,10:00,13:00,Recording,Vocal Booth,1600,Dion Pratama,Completed
+H6,Glasshour,2026-10-20,11:00,15:00,Recording,Live Room,2400,Dion Pratama,Completed
+H7,Kirei Static,2026-11-03,13:00,16:00,Recording,Live Room,1900,Hana Moriyama,Completed
+H8,Lumi Kasa,2026-11-10,10:00,12:00,Mastering,Control Room A,650,Dion Pratama,Completed
+H9,Cinder Orchard,2026-10-13,15:00,18:00,Recording,Live Room,2100,Dion Pratama,Cancelled
+H10,Tidewire,2026-11-14,09:00,11:00,Mixing,Control Room A,900,Hana Moriyama,Cancelled
+H11,Kirei Static,2026-11-17,10:00,13:00,Mixing,Control Room A,1300,Dion Pratama,Completed
+H12,Glasshour,2026-11-19,13:00,17:00,Recording,Live Room,2600,Hana Moriyama,Completed
+F1,Kirei Static,2026-11-24,10:00,13:00,Recording,Live Room,1950,Dion Pratama,Approved
+F2,Glasshour,2026-11-25,09:00,12:00,Recording,Live Room,2300,Dion Pratama,Approved
+F3,Mochi Satellite,2026-11-26,14:00,16:00,Recording,Vocal Booth,450,Hana Moriyama,Confirmed
+F4,Plum Radio,2026-11-28,10:00,12:00,Recording,Vocal Booth,480,Dion Pratama,Submitted
+F5,Yuzu Comet,2026-11-29,13:00,15:00,Mixing,Control Room A,800,Dion Pratama,Approved
+F6,Mirai Velvet,2026-12-01,10:00,14:00,Recording,Live Room,2500,Hana Moriyama,Submitted
+F7,Neko Lantern,2026-12-01,15:00,17:00,Mastering,Control Room A,600,Dion Pratama,Pending
+F8,Lumi Kasa,2026-12-04,11:00,13:00,Recording,Vocal Booth,1100,Dion Pratama,Approved
+F9,Ironveil,2026-12-08,10:00,15:00,Recording,Live Room,3200,Hana Moriyama,Submitted
+F10,Ashwick Bloom,2026-12-12,13:00,16:00,Mixing,Control Room A,1400,Dion Pratama,Pending
+F11,Kirei Static,2026-12-15,10:00,12:00,Mastering,Control Room A,700,Hana Moriyama,Pending
+F12,Glasshour,2026-12-19,09:00,13:00,Mixing,Control Room A,1600,Dion Pratama,Approved
+F13,Plum Radio,2026-12-23,10:00,13:00,Recording,Live Room,2050,Dion Pratama,Pending
+F14,Mochi Satellite,2026-12-28,14:00,16:00,Recording,Vocal Booth,520,Hana Moriyama,Pending

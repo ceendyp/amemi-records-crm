@@ -102,6 +102,6 @@
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
         <dateColumn>Booking__c.Studio_Date__c</dateColumn>
-        <interval>INTERVAL_CURNEXT1</interval>
+        <interval>INTERVAL_THISNEXTMONTH</interval>
     </timeFrameFilter>
 </Report>

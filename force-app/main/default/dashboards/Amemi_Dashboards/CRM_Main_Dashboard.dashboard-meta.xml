@@ -56,9 +56,9 @@
                 <drillEnabled>false</drillEnabled>
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <header>Total Booked Revenue</header>
-                <indicatorHighColor>#54C254</indicatorHighColor>
-                <indicatorLowColor>#C25454</indicatorLowColor>
-                <indicatorMiddleColor>#C2C254</indicatorMiddleColor>
+                <indicatorHighColor>#C4B5FD</indicatorHighColor>
+                <indicatorLowColor>#C4B5FD</indicatorLowColor>
+                <indicatorMiddleColor>#C4B5FD</indicatorMiddleColor>
                 <metricLabel>Booked revenue</metricLabel>
                 <report>Revenue_Studio_Reports/Monthly_Booking_Revenue_Report</report>
                 <title>This month and next</title>
@@ -82,9 +82,9 @@
                 <drillEnabled>false</drillEnabled>
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <header>Artists on the Label</header>
-                <indicatorHighColor>#54C254</indicatorHighColor>
-                <indicatorLowColor>#C25454</indicatorLowColor>
-                <indicatorMiddleColor>#C2C254</indicatorMiddleColor>
+                <indicatorHighColor>#C4B5FD</indicatorHighColor>
+                <indicatorLowColor>#C4B5FD</indicatorLowColor>
+                <indicatorMiddleColor>#C4B5FD</indicatorMiddleColor>
                 <metricLabel>Artists</metricLabel>
                 <report>Revenue_Studio_Reports/Artist_Status_Breakdown</report>
                 <title>All artists</title>

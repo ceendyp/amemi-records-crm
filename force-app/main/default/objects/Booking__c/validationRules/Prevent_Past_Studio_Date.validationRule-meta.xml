@@ -3,7 +3,7 @@
     <fullName>Prevent_Past_Studio_Date</fullName>
     <active>true</active>
     <description>Only checked when the booking is created or its date changes, so past bookings can still be completed.</description>
-    <errorConditionFormula>AND(OR(ISNEW(), ISCHANGED(Studio_Date__c)), Studio_Date__c &lt; TODAY())</errorConditionFormula>
+    <errorConditionFormula>AND(NOT($Permission.Bypass_Validation_Data_Migration), OR(ISNEW(), ISCHANGED(Studio_Date__c)), Studio_Date__c &lt; TODAY())</errorConditionFormula>
     <errorDisplayField>Studio_Date__c</errorDisplayField>
     <errorMessage>Studio booking date cannot be in the past.</errorMessage>
 </ValidationRule>

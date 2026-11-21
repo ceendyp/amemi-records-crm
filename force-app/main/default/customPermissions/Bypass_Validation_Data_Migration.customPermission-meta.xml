@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets a data migration user load historical studio bookings (past dates, already Approved/Completed). Give it only for the duration of a data load.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Validation for Data Migration</label>
+</CustomPermission>

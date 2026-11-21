@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Validation_Data_Migration</name>
+    </customPermissions>
+    <description>Temporary: assign to the admin only while importing historical data, then remove the assignment.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Data Migration Bypass</label>
+</PermissionSet>

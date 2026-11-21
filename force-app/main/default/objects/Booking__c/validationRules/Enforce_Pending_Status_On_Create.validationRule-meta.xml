@@ -3,7 +3,7 @@
     <fullName>Enforce_Pending_Status_On_Create</fullName>
     <active>true</active>
     <description>New bookings must go through the Studio Booking Approval process.</description>
-    <errorConditionFormula>AND(ISNEW(), NOT(ISPICKVAL(Booking_Status__c, "Pending")))</errorConditionFormula>
+    <errorConditionFormula>AND(NOT($Permission.Bypass_Validation_Data_Migration), ISNEW(), NOT(ISPICKVAL(Booking_Status__c, "Pending")))</errorConditionFormula>
     <errorDisplayField>Booking_Status__c</errorDisplayField>
     <errorMessage>Booking Status must be 'Pending' when a new request is created.</errorMessage>
 </ValidationRule>
