@@ -30,7 +30,8 @@ async function setupFrame(page) {
 (async () => {
     const browser = await chromium.launch();
     const page = await (await browser.newContext({ viewport: { width: 1920, height: 1080 } })).newPage();
-    page.on('dialog', (d) => d.dismiss());
+    // Flow Builder asks "Leave page?" (beforeunload) when navigating away: accept that one, dismiss others.
+    page.on('dialog', (d) => (d.type() === 'beforeunload' ? d.accept() : d.dismiss()));
     await page.goto(frontdoor(), { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(5000);
     await page.goto(L + '/lightning/app/c__Amemi_CRM', { waitUntil: 'domcontentloaded' });
@@ -43,14 +44,64 @@ async function setupFrame(page) {
             await page.goto(url, { waitUntil: 'domcontentloaded' });
             await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
             await page.waitForTimeout(s.wait || 7000);
+            if (s.frameSelectorClick) {
+                let ok = false;
+                for (let tries = 0; tries < 10 && !ok; tries++) {
+                    for (const fr of page.frames()) {
+                        const el = fr.locator(s.frameSelectorClick).filter({ visible: true }).first();
+                        if (await el.count().catch(() => 0)) {
+                            await el.click({ timeout: 10000 });
+                            ok = true;
+                            break;
+                        }
+                    }
+                    if (!ok) await page.waitForTimeout(1500);
+                }
+                if (!ok) throw new Error('frameSelectorClick not found: ' + s.frameSelectorClick);
+                await page.waitForTimeout(s.afterClick || 6000);
+            }
+            if (s.mouseClick) {
+                await page.mouse.click(s.mouseClick[0], s.mouseClick[1]);
+                await page.waitForTimeout(s.afterClick || 2500);
+            }
+            if (s.selectorClick) {
+                await page.locator(s.selectorClick).filter({ visible: true }).first().click({ timeout: 10000 });
+                await page.waitForTimeout(s.afterClick || 3000);
+            }
+            if (s.anyFrameClick) {
+                let done = false;
+                for (const fr of page.frames()) {
+                    const el = fr.getByText(s.anyFrameClick, { exact: true }).first();
+                    if (await el.count()) {
+                        await el.click({ timeout: 10000 }).catch(() => {});
+                        done = true;
+                        break;
+                    }
+                }
+                console.log('anyFrameClick', s.anyFrameClick, done);
+                await page.waitForTimeout(s.afterClick || 15000);
+            }
             if (s.click) {
                 await page.getByText(s.click, { exact: true }).filter({ visible: true }).first().click({ timeout: 10000 });
                 await page.waitForTimeout(s.afterClick || 5000);
             }
             if (s.frameClick || s.frameScroll) {
                 const f = await setupFrame(page);
-                if (f && s.frameClick) {
-                    await f.getByText(s.frameClick, { exact: true }).first().click({ timeout: 10000 });
+                if (s.frameClick) {
+                    // Click the first visible match in any frame (Setup pages can keep stale iframes around).
+                    let clicked = false;
+                    for (let tries = 0; tries < 10 && !clicked; tries++) {
+                        for (const fr of page.frames()) {
+                            const el = fr.getByText(s.frameClick, { exact: true }).filter({ visible: true }).first();
+                            if (await el.count().catch(() => 0)) {
+                                await el.click({ timeout: 10000 });
+                                clicked = true;
+                                break;
+                            }
+                        }
+                        if (!clicked) await page.waitForTimeout(1500);
+                    }
+                    if (!clicked) throw new Error('frameClick not found: ' + s.frameClick);
                     await page.waitForTimeout(s.afterClick || 6000);
                 }
                 const f2 = (await setupFrame(page)) || f;
@@ -67,9 +118,31 @@ async function setupFrame(page) {
                     await page.waitForTimeout(800);
                 }
             }
+            // Einstein / feature tips with a "Got It" button.
+            const gotIt = page.getByRole('button', { name: 'Got It', exact: true }).filter({ visible: true });
+            if (await gotIt.count()) {
+                await gotIt.first().click({ timeout: 3000 }).catch(() => {});
+                await page.waitForTimeout(800);
+            }
             if (s.canvasClick) {
                 await page.getByText(s.canvasClick, { exact: true }).filter({ visible: true }).first().click({ timeout: 10000 });
                 await page.waitForTimeout(3000);
+            }
+            // Tips and tours that pop up late: dismiss them right before the shot (any frame).
+            await page.waitForTimeout(1500);
+            for (const fr of page.frames()) {
+                for (const label of ['Got It', 'No Thanks', 'Maybe Later', 'Dismiss', 'Not Now']) {
+                    const b = fr.getByRole('button', { name: label, exact: true }).filter({ visible: true });
+                    if (await b.count().catch(() => 0)) {
+                        await b.first().click({ timeout: 3000 }).catch(() => {});
+                        await page.waitForTimeout(700);
+                    }
+                }
+                const tip = fr.locator('section[role="dialog"], div[role="dialog"], .slds-popover').filter({ hasText: /Unlock new flexibility|quick tour|Ask Einstein/i }).filter({ visible: true });
+                if (await tip.count().catch(() => 0)) {
+                    await tip.first().locator('button[title*="Close"], button[aria-label*="Close"], button.slds-popover__close').first().click({ timeout: 3000 }).catch(() => {});
+                    await page.waitForTimeout(700);
+                }
             }
             const file = path.join(outDir, `doc-${String(s.no).padStart(3, '0')}.png`);
             await page.screenshot({ path: file });
