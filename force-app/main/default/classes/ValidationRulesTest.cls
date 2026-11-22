@@ -92,7 +92,10 @@ private class ValidationRulesTest {
         Id artist = artistId();
         User admin = new User(Id = UserInfo.getUserId());
         PermissionSet ps = [SELECT Id FROM PermissionSet WHERE Name = 'Data_Migration_Bypass'];
-        insert new PermissionSetAssignment(AssigneeId = admin.Id, PermissionSetId = ps.Id);
+        // Setup object (PermissionSetAssignment) in its own runAs block to avoid MIXED_DML_OPERATION.
+        System.runAs(admin) {
+            insert new PermissionSetAssignment(AssigneeId = admin.Id, PermissionSetId = ps.Id);
+        }
 
         System.runAs(admin) {
             Booking__c old = AmemiTestDataFactory.booking(artist, Date.today().addDays(-30), 10, 12, 'Live Room');

@@ -58,6 +58,7 @@
     <nameField>
         <displayFormat>RS-{0000}</displayFormat>
         <label>Session Number</label>
+        <startingNumber>1</startingNumber>
         <trackHistory>false</trackHistory>
         <type>AutoNumber</type>
     </nameField>

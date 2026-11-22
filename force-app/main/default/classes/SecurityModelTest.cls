@@ -70,7 +70,10 @@ private class SecurityModelTest {
         User sales = makeUser('Sales Manager', 'Sales_Manager', 'sales2');
         User anr = makeUser('A&R Manager', 'AR_Manager', 'anr2');
         User studio = makeUser('Studio Manager', 'Studio_Manager', 'studio2');
-        insert new List<User>{ sales, anr, studio };
+        // Setup objects (User) are inserted in their own runAs block to avoid MIXED_DML_OPERATION.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert new List<User>{ sales, anr, studio };
+        }
 
         Account artist = AmemiTestDataFactory.artist('Shared Artist', 'shared@example.com');
         insert artist;

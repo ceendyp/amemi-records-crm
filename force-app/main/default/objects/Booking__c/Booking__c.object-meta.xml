@@ -58,6 +58,7 @@
     <nameField>
         <displayFormat>BK-{0000}</displayFormat>
         <label>Booking Number</label>
+        <startingNumber>1</startingNumber>
         <trackHistory>false</trackHistory>
         <type>AutoNumber</type>
     </nameField>

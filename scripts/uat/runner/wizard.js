@@ -91,11 +91,11 @@ async function snap(page, label) {
         // The dialog's green "Map" button: the last visible element whose whole text is "Map".
         // Row links are also called "Map"; the dialog button is the one sitting right of the dialog's Cancel button.
         const candidates = page.locator('button, a, span, input').filter({ hasText: /^\s*Map\s*$/ }).filter({ visible: true });
-        const cancel = await page.locator('button, a, span, input').filter({ hasText: /^\s*Cancel\s*$/ }).filter({ visible: true }).first().boundingBox();
         let clicked = false;
         for (let i = 0; i < (await candidates.count()); i++) {
             const box = await candidates.nth(i).boundingBox();
-            if (box && cancel && box.x > cancel.x && Math.abs(box.y - cancel.y) < 30) {
+            // inside the dialog: right of its title, and below the field list
+            if (box && title && box.x > title.x + 250 && box.x < title.x + 520 && box.y > title.y + 250 && box.y < title.y + 500) {
                 await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
                 clicked = true;
                 break;
@@ -116,6 +116,15 @@ async function snap(page, label) {
         await page.getByText('Start Import', { exact: true }).last().click();
         await page.waitForTimeout(6000);
         await snap(page, 'started');
+        // Old doc step: Setup > Bulk Data Load Jobs to monitor the job.
+        await page.waitForTimeout(30000);
+        await page.goto(MY + '/lightning/setup/AsyncApiJobStatus/home', { waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(15000);
+        await snap(page, 'bulk-jobs');
+        // Old doc step: the records were added (Songs list).
+        await page.goto(MY.replace('.my.salesforce.com', '.lightning.force.com') + '/lightning/o/Song__c/list?filterName=Recent', { waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(12000);
+        await snap(page, 'songs-added');
     }
     await browser.close();
 })().catch((e) => {
