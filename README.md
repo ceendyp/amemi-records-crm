@@ -1,18 +1,60 @@
-# Salesforce DX Project: Next Steps
+<img src="assets/logo/amemi-logo-F3-two-tone-transparent-128.png" alt="Amemi Records logo" width="96">
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+# Amemi CRM
 
-## How Do You Plan to Deploy Your Changes?
+**Music Label Management System on the Salesforce Platform**
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+Amemi CRM is a Salesforce app for Amemi Records, a fictional independent music label that also runs its own
+recording studio. It keeps artists, albums, songs, studio bookings, recording sessions and music deals in one place.
+The core of the app is studio booking: the system blocks double bookings, routes each booking to the Studio Manager
+for approval, and updates the song and the booking by itself when a recording session is finished.
 
-## Configure Your Salesforce DX Project
+- **Demo video:** [youtu.be/WUhNWxlHCaU](https://youtu.be/WUhNWxlHCaU) (3:43, English and Indonesian captions)
+- **Copyright:** registered with DJKI (Indonesian Directorate General of Intellectual Property) as a computer program,
+  Nomor Pencatatan **001661040**, 27 November 2026
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+All data in this project is fictional.
 
-## Read All About It
+## Built With
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+| Area | What it uses |
+|---|---|
+| Data model | Account (Artist), Album, Song, Booking, Recording Session, Music Deal |
+| Data quality | Validation rules, dependent picklists, duplicate and matching rules |
+| Automation | Flow (Prevent Double Booking, Complete Booking After Session), approval process, Apex triggers |
+| UI | Lightning app, Lightning record pages, Artist Booking Finder (Lightning Web Component) |
+| Security | Profiles, roles, permission sets, sharing rules, queue |
+| Reporting | Reports and the CRM Main Dashboard |
+| Tests | Apex unit tests and 16 UAT cases ([UAT results](docs/uat/UAT-Results.md)) |
+
+## Documentation
+
+| Document | File |
+|---|---|
+| Business analysis | [docs/ba/Amemi-CRM-Business-Analysis.docx](docs/ba/Amemi-CRM-Business-Analysis.docx) |
+| User manual | [docs/manual/Amemi-CRM-User-Manual.docx](docs/manual/Amemi-CRM-User-Manual.docx) |
+| Copyright deposit (cover, manual and source code) | [docs/haki/Amemi CRM_Doc.pdf](<docs/haki/Amemi CRM_Doc.pdf>) |
+
+## Project Structure
+
+```
+force-app/main/default   Salesforce metadata (objects, flows, Apex, LWC, reports, security)
+data/                    Fictional demo data (CSV)
+docs/                    Business analysis, user manual, UAT results, copyright deposit
+assets/logo/             Amemi Records logo
+```
+
+## Deploy
+
+You need the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) and a Developer Edition org.
+The user manual (Chapter 10) has the full steps.
+
+```bash
+sf org login web --alias amemi
+sf project deploy start --target-org amemi
+sf apex run test --target-org amemi --wait 10
+```
+
+## Author
+
+Cindy Amelia Putri
