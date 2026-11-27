@@ -1,0 +1,50 @@
+<svg width="1100" height="520" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect width="1100" height="520" fill="#ffffff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#3B1466">As-Is: Studio Booking Process (manual)</text>
+  <!-- lanes -->
+  <g stroke="#999" stroke-width="1">
+    <rect x="20" y="50" width="1060" height="130" fill="#FAF8FD"/>
+    <rect x="20" y="180" width="1060" height="150" fill="#F3EEFB"/>
+    <rect x="20" y="330" width="1060" height="150" fill="#FAF8FD"/>
+  </g>
+  <g fill="#3B1466" font-size="14" font-weight="bold">
+    <text x="40" y="120" transform="rotate(-90 40 120)" text-anchor="middle">Artist</text>
+    <text x="40" y="255" transform="rotate(-90 40 255)" text-anchor="middle">Sales Manager</text>
+    <text x="40" y="405" transform="rotate(-90 40 405)" text-anchor="middle">Studio Manager</text>
+  </g>
+  <line x1="60" y1="50" x2="60" y2="480" stroke="#999"/>
+  <g font-size="12.5" fill="#1F1033" text-anchor="middle">
+    <!-- Artist lane -->
+    <rect x="80" y="85" width="150" height="60" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="155" y="111">1. Sends studio request</text><text x="155" y="128">by chat</text>
+    <rect x="880" y="85" width="170" height="60" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="965" y="111">4b. Receives confirmation</text><text x="965" y="128">and comes to the studio</text>
+    <!-- Sales lane -->
+    <rect x="270" y="215" width="170" height="70" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="355" y="242">2. Checks room in a</text><text x="355" y="259">shared spreadsheet</text>
+    <rect x="660" y="215" width="180" height="70" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="750" y="242">4a. Confirms to artist,</text><text x="750" y="259">types booking + price</text><text x="750" y="276">into the spreadsheet</text>
+    <!-- Studio lane -->
+    <rect x="460" y="365" width="170" height="70" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="545" y="392">3. Approves by replying</text><text x="545" y="409">in chat (no record)</text>
+    <rect x="860" y="365" width="200" height="70" rx="8" fill="#fff" stroke="#3B1466"/>
+    <text x="960" y="389">5-6. Runs session; later</text><text x="960" y="406">someone updates song and</text><text x="960" y="423">booking, sums revenue by hand</text>
+  </g>
+  <g stroke="#444" stroke-width="1.6" fill="none" stroke-linejoin="round" marker-end="url(#a)">
+    <path d="M230,115 H347 Q355,115 355,123 V213"/>
+    <path d="M440,250 H537 Q545,250 545,258 V363"/>
+    <path d="M630,400 H742 Q750,400 750,392 V287"/>
+    <path d="M840,250 H957 Q965,250 965,242 V147"/>
+    <path d="M1020,145 V363"/>
+  </g>
+  <!-- bottlenecks -->
+  <g font-size="12" font-weight="bold" fill="#fff">
+    <circle cx="440" cy="212" r="15" fill="#D9480F"/><text x="440" y="216" text-anchor="middle">B1</text>
+    <circle cx="630" cy="362" r="15" fill="#D9480F"/><text x="630" y="366" text-anchor="middle">B2</text>
+    <circle cx="1060" cy="362" r="15" fill="#D9480F"/><text x="1060" y="366" text-anchor="middle">B3</text>
+  </g>
+  <text x="40" y="505" font-size="12" fill="#333"><tspan fill="#D9480F" font-weight="bold">B1</tspan> spreadsheet out of date → double bookings   <tspan fill="#D9480F" font-weight="bold">B2</tspan> approval leaves no record   <tspan fill="#D9480F" font-weight="bold">B3</tspan> manual follow-up and month-end revenue summary</text>
+</svg>

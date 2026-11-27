@@ -1,0 +1,75 @@
+<svg width="1120" height="720" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1120" height="720" fill="#ffffff"/>
+  <text x="560" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#3B1466">Amemi CRM: Entity Relationship Diagram</text>
+  <defs>
+    <style>
+      .h{fill:#3B1466}.ht{fill:#fff;font-size:14px;font-weight:bold}.f{font-size:12px;fill:#1F1033}.k{font-size:12px;fill:#7C3AED;font-weight:bold}
+      .box{fill:#FAF8FD;stroke:#3B1466;stroke-width:1.5}
+      .rel{stroke:#444;stroke-width:1.6;fill:none}.md{stroke:#3B1466;stroke-width:3;fill:none}
+      .lbl{font-size:11.5px;fill:#5B2A9E}
+    </style>
+  </defs>
+
+  <!-- Account -->
+  <rect class="box" x="420" y="60" width="260" height="190" rx="6"/>
+  <rect class="h" x="420" y="60" width="260" height="30" rx="6"/>
+  <text class="ht" x="550" y="81" text-anchor="middle">Account (Artist)</text>
+  <text class="k" x="432" y="110">Name</text>
+  <g class="f"><text x="432" y="128">Artist_Type__c (Solo, Band)</text><text x="432" y="146">Genre__c → Sub_Genre__c</text><text x="432" y="164">Status__c (Active, Inactive)</text><text x="432" y="182">Contract_Start / End_Date__c</text><text x="432" y="200">Email__c, Phone</text></g>
+
+  <!-- Album -->
+  <rect class="box" x="60" y="320" width="240" height="140" rx="6"/>
+  <rect class="h" x="60" y="320" width="240" height="30" rx="6"/>
+  <text class="ht" x="180" y="341" text-anchor="middle">Album__c</text>
+  <text class="k" x="72" y="370">Name</text>
+  <g class="f"><text x="72" y="388">Artist__c (Lookup)</text><text x="72" y="406">Release_Date__c</text><text x="72" y="424">Status__c</text><text x="72" y="442">Total_Tracks__c (roll-up)</text></g>
+
+  <!-- Song -->
+  <rect class="box" x="60" y="530" width="260" height="170" rx="6"/>
+  <rect class="h" x="60" y="530" width="260" height="30" rx="6"/>
+  <text class="ht" x="190" y="551" text-anchor="middle">Song__c</text>
+  <text class="k" x="72" y="580">Name (Song Title)</text>
+  <g class="f"><text x="72" y="598">Album__c (Master-Detail)</text><text x="72" y="616">Artist__c, Producer__c (Lookup)</text><text x="72" y="634">Genre__c → Sub_Genre__c</text><text x="72" y="652">Recording_Status__c</text><text x="72" y="670">Streams_Count__c, Listening_Minutes__c</text><text x="72" y="688">Release_Date__c, Duration__c</text></g>
+
+  <!-- Booking -->
+  <rect class="box" x="780" y="300" width="290" height="190" rx="6"/>
+  <rect class="h" x="780" y="300" width="290" height="30" rx="6"/>
+  <text class="ht" x="925" y="321" text-anchor="middle">Booking__c   (OWD Private)</text>
+  <text class="k" x="792" y="350">Name (BK-{0000})</text>
+  <g class="f"><text x="792" y="368">Artist__c (Lookup)</text><text x="792" y="386">Studio_Date__c, Start_Time__c, End_Time__c</text><text x="792" y="404">Duration_Hours__c (formula)</text><text x="792" y="422">Booking_Status__c</text><text x="792" y="440">Session_Type__c → Required_Room__c</text><text x="792" y="458">Payment_Amount__c (IDR)</text></g>
+
+  <!-- Recording Session -->
+  <rect class="box" x="440" y="530" width="270" height="170" rx="6"/>
+  <rect class="h" x="440" y="530" width="270" height="30" rx="6"/>
+  <text class="ht" x="575" y="551" text-anchor="middle">Recording_Session__c</text>
+  <text class="k" x="452" y="580">Name (RS-{0000})</text>
+  <g class="f"><text x="452" y="598">Song__c (Lookup, required)</text><text x="452" y="616">Booking__c (Lookup)</text><text x="452" y="634">Producer__c (Lookup User)</text><text x="452" y="652">Session_Date__c, Session_Duration__c</text><text x="452" y="670">Session_Status__c</text><text x="452" y="688">Engineer_Notes__c</text></g>
+
+  <!-- Music Deal -->
+  <rect class="box" x="400" y="320" width="230" height="140" rx="6"/>
+  <rect class="h" x="400" y="320" width="230" height="30" rx="6"/>
+  <text class="ht" x="515" y="341" text-anchor="middle">Music_Deal__c</text>
+  <text class="k" x="412" y="370">Name</text>
+  <g class="f"><text x="412" y="388">Album__c (Lookup, required)</text><text x="412" y="406">Artist__c (Lookup)</text><text x="412" y="424">Stage__c, Type__c</text><text x="412" y="442">Budget__c (IDR), Notes__c</text></g>
+
+  <!-- User -->
+  <rect class="box" x="820" y="600" width="170" height="60" rx="6"/>
+  <rect class="h" x="820" y="600" width="170" height="30" rx="6"/>
+  <text class="ht" x="905" y="621" text-anchor="middle">User</text>
+  <text class="f" x="832" y="648">Producer</text>
+
+  <!-- relationships -->
+  <g stroke-linejoin="round">
+  <path class="rel" d="M450,250 V277 Q450,285 442,285 H188 Q180,285 180,293 V320"/><text class="lbl" x="230" y="278">1 : N  lookup</text>
+  <path class="md" d="M180,460 V530"/><text class="lbl" x="188" y="500">1 : N  master-detail</text>
+  <path class="rel" d="M420,200 H38 Q30,200 30,208 V607 Q30,615 38,615 H60" stroke-dasharray="5 4"/><text class="lbl" x="22" y="430" transform="rotate(-90 22 430)" text-anchor="middle">1 : N</text>
+  <path class="rel" d="M680,200 H917 Q925,200 925,208 V300"/><text class="lbl" x="740" y="192">1 : N  lookup</text>
+  <path class="rel" d="M560,250 V320" stroke-dasharray="5 4"/><text class="lbl" x="568" y="292">1 : N</text>
+  <path class="rel" d="M300,400 H400"/><text class="lbl" x="318" y="393">1 : N</text>
+  <path class="rel" d="M320,615 H440"/><text class="lbl" x="350" y="608">1 : N</text>
+  <path class="rel" d="M925,490 V505 Q925,513 917,513 H583 Q575,513 575,521 V530"/><text class="lbl" x="760" y="506">1 : N  lookup</text>
+  <path class="rel" d="M820,630 H710"/><text class="lbl" x="738" y="622">1 : N</text>
+  </g>
+
+  <text x="560" y="712" text-anchor="middle" font-size="11" fill="#666">Thick line: master-detail. Thin line: lookup. Dashed line: additional lookup to the Artist. Each line reads parent (1) to child (N).</text>
+</svg>
